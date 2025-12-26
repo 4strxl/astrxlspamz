@@ -1,0 +1,60 @@
+-- discord.gg/titanzhub
+-- Edited UI: 4strxl spamz | Light Purple Theme
+
+local v0 = getgenv and getgenv() or _G
+if v0.__XD_SPAM_PANEL__ then
+    return
+else
+    v0.__XD_SPAM_PANEL__ = true
+    repeat task.wait() until game:IsLoaded()
+
+    local Players = game:GetService("Players")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local StarterGui = game:GetService("StarterGui")
+    local CoreGui = game:GetService("CoreGui")
+    local LocalPlayer = Players.LocalPlayer
+
+    local ACCENT = Color3.fromRGB(190, 160, 255) -- light purple
+    local ACCENT_DARK = Color3.fromRGB(160, 130, 220)
+
+    local cmds = {"rocket", "balloon", "inverse", "tiny"}
+    local notifyEnabled = true
+
+    local function notify(t, d, s)
+        if not notifyEnabled then return end
+        pcall(function()
+            StarterGui:SetCore("SendNotification", {
+                Title = t,
+                Text = d,
+                Duration = s or 3
+            })
+        end)
+    end
+
+    local Remote
+    do
+        local start = os.clock()
+        repeat
+            local pkg = ReplicatedStorage:FindFirstChild("Packages")
+            if pkg and pkg:FindFirstChild("Net") then
+                Remote = pkg.Net:FindFirstChild("RE/AdminPanelService/ExecuteCommand")
+            end
+            task.wait(0.1)
+        until Remote or os.clock() - start > 6
+    end
+
+    if not Remote then
+        notify("Error", "Remote not found", 5)
+        return
+    end
+
+    local function display(plr)
+        if plr.DisplayName ~= "" and plr.DisplayName ~= plr.Name then
+            return plr.DisplayName .. " (@" .. plr.Name .. ")"
+        end
+        return "@" .. plr.Name
+    end
+
+    local ScreenGui = Instance.new("ScreenGui", CoreGui)
+    ScreenGui.Name = "4strxl_spam_gui"
+    Sc
